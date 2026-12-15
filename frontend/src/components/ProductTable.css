@@ -1,0 +1,27 @@
+.ptable { overflow-x: auto; }
+.ptable table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ptable th { text-align: left; padding: 0; border-bottom: 1px solid var(--line); }
+.ptable th button, .ptable__th {
+  display: block; width: 100%; text-align: left;
+  border: 0; background: transparent; cursor: pointer;
+  padding: 14px 18px; font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.ptable th button.is-on { color: var(--ink); }
+.ptable td { padding: 12px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ptable tr:last-child td { border-bottom: 0; }
+.ptable tr.is-out td { opacity: 0.5; }
+.ptable tr.is-out td:last-child { opacity: 1; }
+.ptable__product { display: flex; align-items: center; gap: 12px; }
+.ptable__thumb { width: 52px; height: 40px; background: #efe7da; border-radius: 8px; display: grid; place-items: center; }
+.ptable__thumb .product-thumb { width: 44px; }
+.ptable__product strong { display: block; font-weight: 600; }
+.ptable__product small { color: var(--muted); }
+.ptable__bar { display: flex; align-items: center; gap: 10px; min-width: 160px; }
+.ptable__bar span { height: 8px; border-radius: 4px; background: var(--terracotta); }
+.ptable__bar em { font-style: normal; font-size: 13px; color: var(--muted); }
+.ptable__switch { position: relative; display: inline-block; width: 38px; height: 22px; cursor: pointer; }
+.ptable__switch input { opacity: 0; width: 0; height: 0; }
+.ptable__switch span { position: absolute; inset: 0; background: #d5ccbd; border-radius: 999px; transition: background 0.2s; }
+.ptable__switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.ptable__switch input:checked + span { background: var(--ok); }
+.ptable__switch input:checked + span::after { transform: translateX(16px); }

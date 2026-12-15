@@ -1,0 +1,33 @@
+.pricing__head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; }
+.pricing__switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: var(--muted); position: relative; }
+.pricing__switch .is-on { color: var(--ink); font-weight: 600; }
+.pricing__switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.pricing__track { width: 46px; height: 26px; border-radius: 999px; background: var(--ink); position: relative; }
+.pricing__track::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%; background: var(--paper);
+  transition: transform 0.2s;
+}
+.pricing__switch input:checked + .pricing__track::after { transform: translateX(20px); }
+.pricing__switch input:focus-visible + .pricing__track { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+
+.pricing__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.pricing__card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 30px;
+}
+.pricing__card.is-featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pricing__card.is-featured .pricing__blurb, .pricing__card.is-featured li { color: #cfd3cc; }
+.pricing__card.is-featured .pricing__price span { color: #a9b0a8; }
+.pricing__badge { position: absolute; top: -12px; left: 30px; background: var(--terracotta); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.pricing__card h3 { font-size: 24px; margin-bottom: 4px; }
+.pricing__blurb { color: var(--muted); font-size: 14.5px; }
+.pricing__price { font-family: var(--serif); font-size: 40px; font-weight: 600; margin: 8px 0 20px; }
+.pricing__price span { font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.pricing__card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; flex: 1; }
+.pricing__card li { padding-left: 24px; position: relative; font-size: 14.5px; color: var(--ink-soft); }
+.pricing__card li::before { content: '✓'; position: absolute; left: 0; color: var(--terracotta); font-weight: 600; }
+.pricing__card.is-featured .btn--accent { width: 100%; }
+.pricing__card .btn { width: 100%; }
+.pricing__card.is-featured .btn--ghost { color: var(--paper); }
+@media (max-width: 900px) { .pricing__grid { grid-template-columns: 1fr; } }
