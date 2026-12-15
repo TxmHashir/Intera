@@ -1,0 +1,8 @@
+.features { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.features__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.features__item { padding: 30px 28px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.features__item svg { color: var(--terracotta); margin-bottom: 18px; }
+.features__item h3 { font-size: 21px; }
+.features__item p { color: var(--muted); font-size: 15px; margin: 0; }
+@media (max-width: 900px) { .features__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .features__grid { grid-template-columns: 1fr; } }

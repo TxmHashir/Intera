@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Intera logo mark — designed by Wasif Ali Khan (FA24-BSE-019) -->
+  <rect width="64" height="64" rx="14" fill="#1f2a24"/>
+  <path d="M18 44V24l14-8 14 8v20l-14 8z" fill="none" stroke="#e8c9a0" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M32 16v36M18 24l14 8 14-8" fill="none" stroke="#c8643c" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
