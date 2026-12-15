@@ -1,0 +1,24 @@
+.auth { padding: 32px; width: min(440px, 100%); }
+.auth h2 { font-size: 28px; margin: 22px 0 18px; }
+.auth__sub { color: var(--muted); }
+.auth__tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); border-radius: 999px; padding: 4px; }
+.auth__tabs button {
+  border: 0; background: transparent; padding: 9px; border-radius: 999px;
+  font: 500 14px var(--sans); color: var(--ink-soft); cursor: pointer;
+}
+.auth__tabs button.is-on { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.auth__roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.auth__role {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 14px; cursor: pointer;
+}
+.auth__role.is-on { border-color: var(--ink); background: var(--cream); }
+.auth__role input { accent-color: var(--terracotta); }
+.auth__pw { position: relative; display: flex; }
+.auth__pw .input { flex: 1; padding-right: 64px; }
+.auth__pw button {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; font: 500 13px var(--sans); color: var(--terracotta); cursor: pointer;
+}
+.auth__submit { width: 100%; margin-top: 6px; }

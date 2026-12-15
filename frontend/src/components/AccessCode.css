@@ -1,0 +1,11 @@
+.access-code { padding: 24px; }
+.access-code__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.access-code__head h3 { font-size: 22px; margin: 0; }
+.access-code__head .eyebrow { margin-bottom: 6px; }
+.access-code__code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 44px; font-weight: 600; letter-spacing: 0.12em;
+  margin: 12px 0 10px;
+}
+.access-code__note { font-size: 14px; color: var(--muted); }
+.access-code__actions { display: flex; gap: 10px; }

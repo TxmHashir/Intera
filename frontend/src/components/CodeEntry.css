@@ -1,0 +1,20 @@
+.code-entry { padding: 32px; max-width: 520px; }
+.code-entry h2 { font-size: 28px; }
+.code-entry__sub { color: var(--muted); }
+.code-entry__boxes { display: flex; align-items: center; gap: 8px; margin: 22px 0 8px; }
+.code-entry__slot { display: flex; align-items: center; gap: 8px; }
+.code-entry__boxes input {
+  width: 54px; height: 64px;
+  text-align: center;
+  font: 600 26px ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-transform: uppercase;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--cream); color: var(--ink); outline: none;
+}
+.code-entry__boxes input:focus { border-color: var(--ink); background: var(--paper); box-shadow: 0 0 0 3px rgba(31,42,36,.08); }
+.code-entry__boxes.is-error input { border-color: var(--danger); animation: shake 0.3s; }
+.code-entry__dash { color: var(--muted); font-size: 22px; }
+.code-entry__error { margin: 6px 0 0; }
+.code-entry__submit { margin-top: 20px; width: 100%; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (max-width: 520px) { .code-entry__boxes input { width: 42px; height: 54px; font-size: 22px; } }

@@ -1,0 +1,30 @@
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(31, 42, 36, 0.45);
+  display: grid; place-items: center; padding: 24px;
+  animation: fade 0.18s ease-out;
+}
+.modal__panel {
+  width: min(980px, 100%);
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  background: var(--paper); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+.modal__viewer { position: relative; min-height: 460px; background: #efe7da; }
+.modal__hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--muted); }
+.modal__info { position: relative; padding: 32px; }
+.modal__close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; font-size: 28px; cursor: pointer; color: var(--muted); }
+.modal__info h2 { font-size: 30px; margin: 12px 0 4px; }
+.modal__shop { color: var(--muted); font-size: 14px; }
+.modal__price { font-family: var(--serif); font-size: 28px; margin: 6px 0 18px; }
+.modal__specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 20px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.modal__specs dt { font-size: 12px; color: var(--muted); }
+.modal__specs dd { margin: 2px 0 0; font-weight: 500; font-size: 14.5px; }
+.modal__label { font-size: 12px; color: var(--muted); }
+.modal__finishes { display: flex; gap: 8px; margin: 8px 0 26px; }
+.modal__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@keyframes fade { from { opacity: 0; } }
+@media (max-width: 820px) {
+  .modal__panel { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+  .modal__viewer { min-height: 300px; }
+}
