@@ -20,7 +20,9 @@ export default function AccessCode({ shopId = 'nest', shopName = 'Nest & Grain I
   }, [])
 
   // a new window starts → reset any early renewals
-  useEffect(() => setSalt(0), [win])
+  useEffect(() => {
+    setSalt(0)
+  }, [win])
 
   const code = codeFor(shopId, win, salt)
   const left = secondsLeft(now)

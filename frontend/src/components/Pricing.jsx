@@ -10,6 +10,7 @@ const plans = [
   { name: 'Starter', monthly: 0, blurb: 'For trying Intera with a few pieces.', features: ['Up to 10 products', 'Live access codes', 'Room Studio for customers'], cta: 'Start free' },
   { name: 'Studio', monthly: 4999, blurb: 'For shops and designers selling every week.', features: ['Up to 150 products', '3D modelling for 20 items / month', 'Placement analytics', 'Custom shop branding'], cta: 'Choose Studio', featured: true },
   { name: 'Showroom', monthly: 12999, blurb: 'For multi-branch stores and restaurants.', features: ['Unlimited products', 'Per-table QR codes', 'Multiple staff accounts', 'Priority support'], cta: 'Talk to us' },
+  
 ]
 
 export default function Pricing() {
@@ -37,7 +38,7 @@ export default function Pricing() {
           {plans.map((p) => (
             <article key={p.name} className={`pricing__card ${p.featured ? 'is-featured' : ''}`}>
               {p.featured && <span className="pricing__badge">Most popular</span>}
-              <h3>{p.name}</h3>
+              <h3>{p.name}</h3> 
               <p className="pricing__blurb">{p.blurb}</p>
               <div className="pricing__price">
                 {price(p.monthly)}

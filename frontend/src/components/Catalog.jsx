@@ -54,7 +54,7 @@ export default function Catalog({ shopId = null }) {
           aria-label="Search products"
         />
         {!shopId && (
-          <select className="select" value={shop} onChange={(e) => setShop(e.target.value)} aria-label="Shop">
+          < select className="select" value={shop} onChange={(e) => setShop(e.target.value)} aria-label="Shop">
             <option value="all">All shops</option>
             {shops.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
@@ -91,8 +91,8 @@ export default function Catalog({ shopId = null }) {
           <button className="btn btn--ghost btn--sm" onClick={reset}>Clear filters</button>
         </div>
       )}
-
+  
       {viewing && <ProductModal product={viewing} onClose={() => setViewing(null)} />}
     </div>
-  )
+  ) 
 }

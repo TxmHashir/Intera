@@ -24,6 +24,6 @@ export default function StatCard({ label, value, change, series = [] }) {
           <polyline points={pts} fill="none" stroke={up ? '#3d7a4f' : '#b23a2b'} strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
       )}
-    </div>
+    </div>    
   )
 }

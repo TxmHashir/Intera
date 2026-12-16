@@ -9,6 +9,7 @@
 
 export const WINDOW_SECONDS = 60
 
+
 // Alphabet without look-alike characters (no 0/O, 1/I/L).
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 
