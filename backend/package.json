@@ -1,0 +1,32 @@
+{
+  "name": "intera-backend",
+  "version": "1.0.0",
+  "description": "Intera — MERN backend. Interactive 3D/AR product catalogs, access-code gated viewing, photogrammetry reconstruction, billing and virtual try-on.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "author": "Muhammad Hashir Javed, Muhammad Shayan Hassan, Tayab, Wasif Ali Khan",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "fflate": "^0.8.4",
+    "jsonwebtoken": "^9.0.2",
+    "meshoptimizer": "^1.3.0",
+    "mongoose": "^9.13.6",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0"
+  }
+}

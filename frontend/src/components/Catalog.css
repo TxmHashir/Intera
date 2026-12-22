@@ -1,17 +1,49 @@
-.catalog__toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
-.catalog__search { flex: 1; min-width: 240px; }
-.catalog__filters { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin: 18px 0 8px; }
-.catalog__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft);
-  padding: 7px 14px; border-radius: 999px; cursor: pointer;
-  font: 500 13.5px var(--sans);
+.catalog { display: grid; gap: 18px; }
+.catalog__toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
 }
-.chip:hover { border-color: var(--ink); }
-.chip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.catalog__search { width: 100%; }
+.catalog__toolbar .select { min-width: 150px; }
+
+.catalog__filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.catalog__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 0;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.chip.is-on { background: var(--ink); color: #fff; }
+
 .catalog__range { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); min-width: 220px; }
-.catalog__range input { accent-color: var(--terracotta); }
-.catalog__count { font-size: 13px; color: var(--muted); margin: 10px 0 16px; }
-.catalog__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
-.catalog__empty { padding: 40px; text-align: center; }
-.catalog__empty p { color: var(--muted); }
+.catalog__range input { accent-color: var(--ink); }
+
+.catalog__count { color: var(--muted); font-size: 14px; margin: 0; }
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.catalog__empty { padding: 48px 28px; text-align: center; }
+.catalog__empty h3 { font-size: 22px; margin: 0 0 8px; }
+.catalog__empty p { color: var(--muted); margin: 0 0 16px; }
+
+@media (max-width: 640px) {
+  .catalog__toolbar { grid-template-columns: 1fr; }
+}

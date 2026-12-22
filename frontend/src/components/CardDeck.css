@@ -1,0 +1,30 @@
+/* Travelling deck overlay — sits over the hero / how-it-works / business-types
+   stage; only the cards catch the pointer. */
+.deck {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.deck__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 13% / 13%;
+  overflow: hidden;
+  background: var(--pc, var(--soft));
+  box-shadow: var(--shadow-card);
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.deck__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

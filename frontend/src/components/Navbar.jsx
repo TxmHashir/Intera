@@ -4,17 +4,18 @@
  */
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 import './Navbar.css'
 
 const links = [
   { to: '/explore', label: 'Explore' },
   { to: '/studio', label: 'Room Studio' },
   { to: '/access', label: 'Enter Code' },
-  { to: '/dashboard', label: 'For Business' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const { user } = useAuth()
 
   return (
     <header className="nav">
@@ -35,9 +36,15 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
-          <Link to="/login" className="btn btn--primary btn--sm nav__cta" onClick={() => setOpen(false)}>
-            Sign in
-          </Link>
+          {user ? (
+            <Link to="/dashboard" className="btn btn--primary btn--sm nav__cta" onClick={() => setOpen(false)}>
+              Dashboard
+            </Link>
+          ) : (
+            <Link to="/login" className="btn btn--primary btn--sm nav__cta" onClick={() => setOpen(false)}>
+              Sign in
+            </Link>
+          )}
         </nav>
 
         <button

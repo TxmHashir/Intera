@@ -9,7 +9,7 @@
 .studio__section { padding: 22px 22px 18px; border-bottom: 1px solid var(--line); }
 .studio__title { font-size: 30px; margin-bottom: 8px; }
 .studio__hint { font-size: 13.5px; color: var(--muted); margin: 0; }
-.studio__section h3 { font-family: var(--sans); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.studio__section h3 { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted); margin-bottom: 12px; }
 
 .studio__catalog { display: grid; gap: 6px; }
 .studio__add {

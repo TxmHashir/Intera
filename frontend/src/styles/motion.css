@@ -1,0 +1,36 @@
+/* Motion system (DESIGN.md). Only active when <html> has the `motion` class,
+   which the Motion runtime adds when prefers-reduced-motion is NOT set. So with
+   reduced motion, nothing is hidden and all final states show immediately. */
+
+.w { display: inline-block; white-space: pre; }
+
+/* 1. Word-by-word heading reveal */
+html.motion [data-words]:not(.is-in) .w { opacity: 0; }
+html.motion [data-words].is-in .w {
+  animation: m-word 0.8s var(--out) both;
+  animation-delay: calc(var(--wi, 0) * 65ms + var(--wd, 0ms));
+}
+@keyframes m-word { from { opacity: 0; filter: blur(9px); transform: translateY(0.5em); } }
+
+/* 2. Rise in — fields, buttons, panels */
+html.motion .up:not(.is-in) { opacity: 0; }
+html.motion .up.is-in { animation: m-up 0.8s var(--out) both; animation-delay: calc(var(--ui, 0) * 70ms); }
+@keyframes m-up { from { opacity: 0; transform: translateY(26px); filter: blur(5px); } }
+
+/* 3. Tilt in — lists and grids of cards */
+html.motion .tilt:not(.is-in) { opacity: 0; }
+html.motion .tilt.is-in { animation: m-tilt 0.9s var(--out) both; animation-delay: calc(var(--ti, 0) * 72ms); }
+@keyframes m-tilt { from { opacity: 0; transform: translateY(90px) rotate(var(--t, 8deg)); } }
+
+/* 4. Pop — tags and toasts (toasts already use pop in components.css) */
+html.motion .bubble { animation: m-pop 0.5s var(--back) both, bob 4s 0.5s ease-in-out infinite alternate; }
+@keyframes m-pop { from { opacity: 0; scale: 0; } }
+
+/* 6. Card swap — the business-type panel content flips in on change */
+html.motion .types__swap { animation: m-swap 0.5s var(--out) both; }
+@keyframes m-swap { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+
+/* 7. Shared element — the product dialog grows in */
+html.motion .modal__panel,
+html.motion .modal-backdrop .modal { animation: m-grow 0.4s var(--out) both; }
+@keyframes m-grow { from { opacity: 0; transform: scale(0.96); } }

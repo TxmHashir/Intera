@@ -80,7 +80,7 @@ export function ProductThumb({ model, color }) {
 
 export default function ProductCard({ product, onView }) {
   return (
-    <article className="product-card card">
+    <article className="product-card card tilt" style={{ '--pc': product.color }}>
       <button className="product-card__media" onClick={() => onView(product)} aria-label={`View ${product.name} in 3D`}>
         <ProductThumb model={product.model} color={product.color} />
         <span className="product-card__3d">3D</span>

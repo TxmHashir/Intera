@@ -1,24 +1,66 @@
-/* Intera — global styles and design tokens */
+/* Intera — global styles and design tokens.
+   Foundation matches intera-design-reference/DESIGN.md. */
 :root {
-  --cream: #f4efe6;
-  --paper: #fbf8f2;
-  --ink: #1f2a24;
-  --ink-soft: #3a463f;
-  --muted: #6f6c63;
-  --line: #ddd4c4;
-  --terracotta: #c8643c;
-  --terracotta-dark: #a94f2c;
+  color-scheme: light;
+
+  /* Core palette */
+  --bg: #f9f9f9;          /* page + app background */
+  --surface: #ffffff;     /* cards, fields, settings groups */
+  --soft: #efefef;        /* secondary buttons, segmented tracks */
+  --ink: #1a1a1a;         /* text, primary buttons, active tab */
+  --muted: #666666;       /* secondary text */
+  --field-line: #ededed;  /* 1px inset field border */
+
+  /* Accents */
+  --lime: #ebf76e;        /* access-code panels, highlights */
+  --mint: #6fd3c0;        /* logo mark only */
+  --orange: #e0661c;      /* stat tiles, model-upload panel */
+  --blue: #1f4fef;        /* tags, settings hero */
+  --green: #1e8a5b;
+  --yellow: #f5b70f;
+  --error: #8e1b1b;       /* errors + destructive text */
+
+  /* Product-card poster colours, one flat colour per item */
+  --prod-orange: #ff6a13;
+  --prod-blue: #1f4fef;
+  --prod-green: #1e8a5b;
+  --prod-yellow: #f5b70f;
+  --prod-red: #a5121f;
+  --prod-lime: #ddf03b;
+
+  /* Type — Instrument Sans everywhere */
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --r-field: 18px;
+  --r-card: 24px;   /* app cards / panels: 22–28px */
+  --r-panel: 28px;
+  --r-pill: 999px;
+  --radius: 22px;
+
+  /* Depth */
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.16);
+
+  /* Motion — the two curves used everywhere */
+  --out: cubic-bezier(.16, 1, .3, 1);   /* arriving + settling */
+  --back: cubic-bezier(.34, 1.56, .64, 1); /* small overshooting pops */
+
+  --max: 1180px;
+
+  /* Back-compat aliases: pages not yet restyled still reference these names.
+     They now resolve onto the new palette so the foundation propagates. */
+  --cream: var(--bg);
+  --paper: var(--surface);
+  --ink-soft: #333333;
+  --line: var(--field-line);
+  --terracotta: var(--orange);
+  --terracotta-dark: #c4571a;
   --sand: #e8c9a0;
   --sage: #6d7f6a;
-  --ok: #3d7a4f;
-  --danger: #b23a2b;
-
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(31, 42, 36, 0.06), 0 8px 24px rgba(31, 42, 36, 0.07);
-  --max: 1180px;
+  --ok: var(--green);
+  --danger: var(--error);
 }
 
 *,
@@ -26,21 +68,26 @@
 *::after { box-sizing: border-box; }
 
 html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
 body {
   font-family: var(--sans);
-  background: var(--cream);
+  background: var(--bg);
   color: var(--ink);
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.12;
+  font-family: var(--sans);
+  font-weight: 500;
+  line-height: 1.04;
   margin: 0 0 0.5em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 p { margin: 0 0 1em; }
@@ -53,12 +100,11 @@ img { max-width: 100%; display: block; }
 .section--tight { padding: 56px 0; }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  color: var(--orange);
+  margin-bottom: 12px;
   display: inline-block;
 }
 
@@ -66,69 +112,91 @@ img { max-width: 100%; display: block; }
 .section-head h2 { font-size: clamp(30px, 3.6vw, 44px); }
 .section-head p { color: var(--muted); font-size: 17px; }
 
-/* Buttons */
+/* Pill buttons — ink primary, soft-grey secondary, white on coloured panels. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r-pill);
   font: 500 15px/1 var(--sans);
-  padding: 13px 20px;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  letter-spacing: -0.01em;
+  background: var(--ink);
+  color: #fff;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+  transition: transform 0.35s var(--back), background 0.2s, color 0.2s, box-shadow 0.2s;
 }
-.btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--ink); color: var(--paper); }
-.btn--primary:hover { background: #2d3b33; }
-.btn--accent { background: var(--terracotta); color: #fff; }
-.btn--accent:hover { background: var(--terracotta-dark); }
-.btn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
-.btn--ghost:hover { border-color: var(--ink); }
-.btn--sm { padding: 9px 14px; font-size: 13px; }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:hover { transform: scale(1.04); }
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--ink); color: #fff; }
+.btn--secondary, .btn--soft, .btn--ghost { background: var(--soft); color: var(--ink); }
+.btn--white { background: #fff; color: var(--ink); }
+.btn--accent { background: var(--orange); color: #fff; }
+.btn--danger { background: #fff; color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.btn--block { width: 100%; }
+.btn--lg { min-height: 52px; font-size: 17px; }
+.btn--sm { min-height: 40px; padding: 0 15px; font-size: 14px; }
+.btn:disabled, .btn[disabled] { background: var(--soft); color: var(--muted); cursor: default; transform: none; box-shadow: none; }
 
-/* Form controls */
+/* Form controls — label-above variant (see .field-inset in components.css for
+   the reference's label-inside field). */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-.field label { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.field label { font-size: 13px; font-weight: 500; color: var(--muted); }
 .input, .select, textarea.input {
-  font: 400 15px var(--sans);
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  font: 400 16px var(--sans);
+  letter-spacing: -0.01em;
+  padding: 13px 16px;
+  border-radius: var(--r-field);
+  border: 1px solid var(--field-line);
+  background: var(--surface);
   color: var(--ink);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.input:focus, .select:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(31, 42, 36, 0.08); }
-.input--error { border-color: var(--danger); }
-.field-error { font-size: 12.5px; color: var(--danger); }
+.input:focus, .select:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.input--error, .input.input--error:focus { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.field-error { font-size: 13px; color: var(--error); }
 
 .card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
 }
 
+/* Inline pill tag (a category label). The floating speech-bubble tag with a
+   tail is .bubble in components.css. */
 .tag {
   display: inline-block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #ece4d6;
-  color: var(--ink-soft);
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  color: var(--ink);
 }
 
 .page-head { padding: 56px 0 28px; }
 .page-head h1 { font-size: clamp(34px, 4vw, 52px); }
 .page-head p { color: var(--muted); font-size: 17px; max-width: 620px; }
 
-:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 @media (max-width: 720px) {
   .section { padding: 60px 0; }
+}
+
+/* Reduced motion: turn every animation and transition off, show final states. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
 }

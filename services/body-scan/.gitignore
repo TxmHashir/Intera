@@ -1,0 +1,12 @@
+# Secrets and shared config
+.env
+
+# Local caches (model weights, torch home) — multi-GB, machine-local
+.home/
+.venv/
+__pycache__/
+*.pyc
+
+# Licensed SMPL body model — download yourself (see README), never commit.
+# SMPL is licensed for non-commercial research only.
+data/

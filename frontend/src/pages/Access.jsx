@@ -1,46 +1,28 @@
 /**
- * Access page — customer enters a shop's live code to unlock that shop's private catalog.
+ * Access page — a customer enters a shop's access code (or scans its QR) to open
+ * that product in AR. No account needed; the code is the credential.
  * Author: Muhammad Shayan Hassan (FA24-BSE-024)
  */
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import CodeEntry from '../components/CodeEntry.jsx'
-import Catalog from '../components/Catalog.jsx'
-import { shops } from '../data/catalog.js'
-import { codeFor } from '../utils/accessCode.js'
+import Words from '../components/Words.jsx'
 
 export default function Access() {
-  const [shopId, setShopId] = useState(null)
-  const shop = shops.find((s) => s.id === shopId)
-
-  if (shop) {
-    return (
-      <div className="container">
-        <header className="page-head">
-          <span className="eyebrow">Unlocked · {shop.type} · {shop.city}</span>
-          <h1>{shop.name}</h1>
-          <p>You're viewing this shop's private catalog. Access ends when you leave this page.</p>
-          <button className="btn btn--ghost btn--sm" onClick={() => setShopId(null)}>Lock catalog</button>
-        </header>
-        <Catalog shopId={shop.id} />
-        <div style={{ height: 64 }} />
-      </div>
-    )
-  }
-
+  const navigate = useNavigate()
   return (
     <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 48, alignItems: 'center', padding: '64px 0 96px' }}>
       <div>
         <span className="eyebrow">For customers</span>
-        <h1 style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}>Unlock a shop's catalog</h1>
+        <h1 style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}><Words>See it in your space</Words></h1>
         <p style={{ color: 'var(--muted)', fontSize: 17, maxWidth: 460 }}>
-          Shops on Intera keep their catalog private. When you visit, they show you a short code that changes every minute — type it here
-          to browse their products in 3D.
+          Shops on Intera hand you a short code or a QR for a piece you’re eyeing. Enter it here to drop
+          that product, full size, into your own room — no app to install.
         </p>
         <p style={{ fontSize: 13.5, color: 'var(--muted)' }}>
-          Demo: the current code for Nest &amp; Grain is <code style={{ fontWeight: 600, color: 'var(--ink)' }}>{codeFor('nest')}</code> (also shown on the business dashboard).
+          The code opens one product for a limited time, and can be renewed if it runs out.
         </p>
       </div>
-      <CodeEntry onUnlock={setShopId} />
+      <CodeEntry onSubmit={(code) => navigate(`/v/${code}`)} />
     </div>
   )
 }

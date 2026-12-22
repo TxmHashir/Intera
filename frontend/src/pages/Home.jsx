@@ -1,14 +1,15 @@
 /**
  * Home page — composes the landing sections.
  * Hero by Muhammad Hashir Javed; Features, HowItWorks, Industries, ContactForm by Wasif Ali Khan;
- * Pricing by Tayab.
+ * Pricing by Tayab. Redesign: deck/hero/how/types grouped in DeckStage so the
+ * travelling card deck can move across them.
  */
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import Hero from '../components/Hero.jsx'
+import DeckStage from '../components/DeckStage.jsx'
 import Features from '../components/Features.jsx'
-import HowItWorks from '../components/HowItWorks.jsx'
-import Industries from '../components/Industries.jsx'
+import AccessShowcase from '../components/AccessShowcase.jsx'
+import TryApp from '../components/TryApp.jsx'
 import Pricing from '../components/Pricing.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 
@@ -20,10 +21,10 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
+      <DeckStage />
       <Features />
-      <HowItWorks />
-      <Industries />
+      <AccessShowcase />
+      <TryApp />
       <Pricing />
       <ContactForm />
     </>

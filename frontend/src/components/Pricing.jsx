@@ -4,6 +4,7 @@
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 import './Pricing.css'
 
 const plans = [
@@ -15,6 +16,9 @@ const plans = [
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(false)
+  const { user, shop } = useAuth()
+  // Signed-in owners jump straight to their billing page; everyone else signs in first.
+  const ctaHref = user ? (shop ? '/dashboard/billing' : '/onboarding') : '/login'
   const price = (m) => (m === 0 ? 'Free' : `Rs ${(yearly ? Math.round(m * 10 / 12) : m).toLocaleString('en-PK')}`)
 
   return (
@@ -36,7 +40,7 @@ export default function Pricing() {
 
         <div className="pricing__grid">
           {plans.map((p) => (
-            <article key={p.name} className={`pricing__card ${p.featured ? 'is-featured' : ''}`}>
+            <article key={p.name} className={`pricing__card tilt ${p.featured ? 'is-featured' : ''}`}>
               {p.featured && <span className="pricing__badge">Most popular</span>}
               <h3>{p.name}</h3> 
               <p className="pricing__blurb">{p.blurb}</p>
@@ -47,7 +51,7 @@ export default function Pricing() {
               <ul>
                 {p.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-              <Link to="/login" className={`btn ${p.featured ? 'btn--accent' : 'btn--ghost'}`}>{p.cta}</Link>
+              <Link to={ctaHref} className={`btn ${p.featured ? 'btn--accent' : 'btn--ghost'}`}>{p.cta}</Link>
             </article>
           ))}
         </div>

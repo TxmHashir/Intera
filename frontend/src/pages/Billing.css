@@ -1,0 +1,223 @@
+/* Billing page — plan, usage, and upgrades. Author: Muhammad Hashir Javed */
+
+.billing {
+  padding: 2.5rem 0 4rem;
+}
+
+.billing__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.billing__head h1 {
+  font-family: var(--serif);
+  margin: 0.25rem 0;
+}
+
+.billing__head p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+/* Manual transfer confirmation */
+.billing__manual {
+  border-color: var(--sand);
+  background: #fdf6ec;
+  margin-bottom: 1.5rem;
+}
+
+.billing__manual h2 {
+  font-family: var(--serif);
+  margin-top: 0;
+}
+
+.billing__transfer {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.billing__transfer dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.billing__transfer dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.billing__transfer code {
+  font-size: 1.05rem;
+  background: var(--cream);
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+/* Current plan card */
+.billing__current {
+  margin-bottom: 2rem;
+}
+
+.billing__current-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.billing__eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.billing__current-top h2 {
+  font-family: var(--serif);
+  margin: 0.15rem 0 0;
+}
+
+.billing__status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.billing__status--active { background: #e8f2ea; color: var(--ok); border-color: #bcd8c3; }
+.billing__status--trialing { background: var(--cream); color: var(--ink-soft); }
+.billing__status--past_due { background: #fcefe9; color: var(--terracotta-dark); border-color: var(--sand); }
+.billing__status--canceled { background: #fbeae7; color: var(--danger); border-color: #e7c0b8; }
+.billing__status--incomplete { background: var(--cream); color: var(--muted); }
+
+.billing__usage {
+  margin-top: 1.25rem;
+}
+
+.billing__usage-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.billing__bar {
+  height: 8px;
+  background: var(--cream);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.billing__bar-fill {
+  height: 100%;
+  background: var(--terracotta);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.billing__warn {
+  margin: 0.75rem 0 0;
+  color: var(--terracotta-dark);
+  font-size: 0.9rem;
+}
+
+.billing__muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Plans grid */
+.billing__plans-title {
+  font-family: var(--serif);
+  margin: 0 0 1rem;
+}
+
+.billing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.billing__card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.billing__card.is-current {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 1px var(--terracotta);
+}
+
+.billing__card h3 {
+  font-family: var(--serif);
+  margin: 0 0 0.5rem;
+}
+
+.billing__price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.billing__price span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+
+.billing__blurb {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.billing__card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  flex: 1;
+}
+
+.billing__card li {
+  padding: 0.3rem 0 0.3rem 1.4rem;
+  position: relative;
+  font-size: 0.92rem;
+}
+
+.billing__card li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.billing__provider-note {
+  margin-top: 1.25rem;
+  text-align: center;
+}

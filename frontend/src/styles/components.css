@@ -1,0 +1,332 @@
+/* Intera — shared components, matched to intera-design-reference/app.css.
+   The reference scopes these under the phone frame (.ph); here they are
+   unscoped utilities for use across the whole app. Primitives (.btn, .card,
+   .field, .input, .tag) live in global.css. */
+
+/* ---- Thin line icons: 2px stroke, round ends, no fill ---------------------- */
+.icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.icon--sm { width: 16px; height: 16px; }
+.icon--lg { width: 24px; height: 24px; }
+.btn .icon { width: 19px; height: 19px; }
+
+/* ---- Field with the label inside (reference .f) ---------------------------- */
+.field-inset {
+  display: block;
+  background: var(--surface);
+  border-radius: var(--r-field);
+  padding: 10px 16px 9px;
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  transition: box-shadow 0.15s;
+}
+.field-inset > span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.field-inset input,
+.field-inset select,
+.field-inset textarea {
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  font: 500 17px var(--sans);
+  letter-spacing: inherit;
+  color: inherit;
+  outline: 0;
+  resize: none;
+  display: block;
+}
+.field-inset input::placeholder,
+.field-inset textarea::placeholder { color: #8a8a8a; font-weight: 400; }
+.field-inset:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.field-inset.is-error { box-shadow: inset 0 0 0 2px var(--error); }
+.field-inset.is-error > span { color: var(--error); }
+
+/* ---- Poster product card: flat bright colour, one per item ----------------- */
+.poster-card {
+  position: relative;
+  display: block;
+  border-radius: 13% / 13%;
+  overflow: hidden;
+  background: var(--pc, var(--soft));
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+.poster-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.poster-card--square { aspect-ratio: 1; }
+.poster-card__ar {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  padding: 5px 11px 5px 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.poster-card__ar .icon { width: 14px; height: 14px; }
+
+/* ---- Speech-bubble tag with a tail (reference .tag) ------------------------ */
+.bubble {
+  position: absolute;
+  z-index: 30;
+  padding: 6px 13px 7px;
+  border-radius: var(--r-pill);
+  color: #fff;
+  background: var(--bubble, var(--blue));
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  rotate: var(--r, -6deg);
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 26%;
+  bottom: -6px;
+  border: 6px solid transparent;
+  border-top: 8px solid var(--bubble, var(--blue));
+  border-bottom: 0;
+}
+@keyframes bob { to { translate: 0 -7px; } }
+
+/* ---- Round glass icon button (reference .ib) ------------------------------- */
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s var(--back);
+}
+.icon-btn:active { transform: scale(0.88); }
+.icon-btn--ink { background: var(--ink); color: #fff; box-shadow: none; }
+.icon-btn--soft { width: 44px; height: 44px; background: var(--soft); box-shadow: none; backdrop-filter: none; }
+
+/* ---- Top toolbar (reference .top) ----------------------------------------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  font-weight: 600;
+  font-size: 17px;
+  background: linear-gradient(var(--bg) 70%, transparent);
+}
+.toolbar > span { flex: 1; text-align: center; }
+.toolbar--overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  background: none;
+  z-index: 20;
+}
+
+/* ---- Floating glass tab bar (reference .tabbar) --------------------------- */
+.tabbar {
+  display: flex;
+  gap: 4px;
+  height: 64px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(250, 250, 250, 0.78);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 8px 34px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+.tabbar button {
+  flex: 1;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  transition: background 0.3s;
+}
+.tabbar button[aria-current="page"] { background: #e2e2e2; }
+.tabbar--floating {
+  position: fixed;
+  left: 21px;
+  right: 21px;
+  bottom: 25px;
+  z-index: 30;
+}
+
+/* ---- Segmented control (reference .seg) ----------------------------------- */
+.segmented {
+  display: flex;
+  background: #e9e9e9;
+  border-radius: var(--r-pill);
+  padding: 3px;
+}
+.segmented button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.segmented button[aria-pressed="true"],
+.segmented button[aria-selected="true"] {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Toggle switch (reference .sw) ---------------------------------------- */
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 64px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: #c9c9c9;
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.25s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 38px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  transition: left 0.35s var(--back);
+}
+.switch:checked { background: var(--ink); }
+.switch:checked::after { left: 23px; }
+
+/* ---- Settings rows (reference .set) --------------------------------------- */
+.settings-group {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 4px 18px;
+  box-shadow: var(--shadow);
+}
+.settings-group > * {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--field-line);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.settings-group > :first-child { border-top: 0; }
+.settings-group .muted { color: var(--muted); text-align: right; }
+
+/* ---- Alerts + scrim (reference .al / .dim2) ------------------------------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(26, 26, 26, 0.38);
+  backdrop-filter: blur(14px);
+}
+.alert {
+  z-index: 50;
+  width: min(340px, calc(100vw - 48px));
+  background: rgba(250, 250, 250, 0.94);
+  backdrop-filter: blur(20px);
+  border-radius: 34px;
+  padding: 22px 16px 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: pop 0.4s var(--back) both;
+}
+.alert__title { display: block; padding: 0 8px 6px; font-size: 17px; font-weight: 600; }
+.alert p { padding: 0 8px 18px; font-size: 15px; margin: 0; color: var(--ink); }
+.alert .btn { min-height: 48px; }
+.alert--centered {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+/* ---- Toast (reference .toast) --------------------------------------------- */
+.toast {
+  z-index: 48;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--r-pill);
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  animation: pop 0.4s var(--back) both;
+}
+.toast--fixed {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  translate: -50% 0;
+}
+
+@keyframes pop { from { opacity: 0; scale: 0; } }
+
+/* ---- Shake, for wrong codes / logins / rejected files (reference .shake) --- */
+.shake { animation: shake 0.45s; }
+@keyframes shake {
+  15% { transform: translateX(-11px); }
+  35% { transform: translateX(9px); }
+  55% { transform: translateX(-6px); }
+  78% { transform: translateX(4px); }
+}
+
+/* ---- Row of two buttons (reference .two) ---------------------------------- */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

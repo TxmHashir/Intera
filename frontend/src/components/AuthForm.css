@@ -1,24 +1,49 @@
-.auth { padding: 32px; width: min(440px, 100%); }
-.auth h2 { font-size: 28px; margin: 22px 0 18px; }
-.auth__sub { color: var(--muted); }
-.auth__tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); border-radius: 999px; padding: 4px; }
+.auth {
+  width: min(440px, 100%);
+  padding: 26px 24px 28px;
+  display: grid;
+  gap: 2px;
+}
+.auth__tabs {
+  display: flex;
+  background: #e9e9e9;
+  border-radius: var(--r-pill);
+  padding: 3px;
+  margin-bottom: 20px;
+}
 .auth__tabs button {
-  border: 0; background: transparent; padding: 9px; border-radius: 999px;
-  font: 500 14px var(--sans); color: var(--ink-soft); cursor: pointer;
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.2s, box-shadow 0.2s;
 }
-.auth__tabs button.is-on { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.auth__roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
-.auth__role {
-  display: flex; align-items: center; gap: 8px;
-  padding: 12px; border: 1px solid var(--line); border-radius: 10px;
-  font-size: 14px; cursor: pointer;
-}
-.auth__role.is-on { border-color: var(--ink); background: var(--cream); }
-.auth__role input { accent-color: var(--terracotta); }
+.auth__tabs .is-on { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+
+.auth h2 { font-size: 30px; margin: 0 0 6px; }
+.auth__sub { color: var(--muted); margin: 0 0 18px; font-size: 15.5px; }
+
 .auth__pw { position: relative; display: flex; }
 .auth__pw .input { flex: 1; padding-right: 64px; }
 .auth__pw button {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  border: 0; background: transparent; font: 500 13px var(--sans); color: var(--terracotta); cursor: pointer;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: var(--r-pill);
 }
-.auth__submit { width: 100%; margin-top: 6px; }
+.auth__pw button:hover { color: var(--ink); }
+
+.auth__submit { width: 100%; margin-top: 10px; }

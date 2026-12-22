@@ -33,7 +33,7 @@ export default function Features() {
         </div>
         <div className="features__grid">
           {features.map((f) => (
-            <article key={f.t} className="features__item">
+            <article key={f.t} className="features__item tilt">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {icon[f.i]}
               </svg>

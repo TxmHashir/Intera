@@ -1,0 +1,11 @@
+# Python 3.10 (the 4D-Humans stack does not support 3.12+ yet).
+# Install PyTorch for your CUDA version first, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+fastapi==0.115.*
+uvicorn[standard]==0.30.*
+python-multipart==0.0.*
+opencv-python-headless==4.10.*
+scipy>=1.10
+numpy<2
+# The 4D-Humans repo, installed as the `hmr2` package (no detectron2 needed):
+#   pip install -e /path/to/4D-Humans

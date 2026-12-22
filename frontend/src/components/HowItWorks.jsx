@@ -1,8 +1,10 @@
 /**
- * HowItWorks — three-step explainer with a toggle between the customer and business view.
+ * HowItWorks — explainer with a toggle between the customer and business view,
+ * beside the deck's diagonal cascade (#deck-s2).
  * Author: Wasif Ali Khan (FA24-BSE-019)
  */
 import { useState } from 'react'
+import Words from './Words.jsx'
 import './HowItWorks.css'
 
 const flows = {
@@ -21,27 +23,32 @@ const flows = {
 export default function HowItWorks() {
   const [who, setWho] = useState('customer')
   return (
-    <section className="section how">
-      <div className="container">
-        <div className="how__head">
-          <div className="section-head" style={{ marginBottom: 0 }}>
-            <span className="eyebrow">How it works</span>
-            <h2>Three steps, either side of the counter.</h2>
-          </div>
-          <div className="how__toggle" role="tablist">
-            <button role="tab" aria-selected={who === 'customer'} className={who === 'customer' ? 'is-on' : ''} onClick={() => setWho('customer')}>For customers</button>
-            <button role="tab" aria-selected={who === 'business'} className={who === 'business' ? 'is-on' : ''} onClick={() => setWho('business')}>For businesses</button>
-          </div>
+    <section className="how" id="how" data-sec>
+      <div className="how__copy">
+        <span className="eyebrow">How it works</span>
+        <h2>
+          <Words>Three steps, </Words><span className="how__red"><Words>either side</Words></span><Words> of the counter.</Words>
+        </h2>
+        <div className="how__toggle" role="tablist">
+          <button role="tab" aria-selected={who === 'customer'} className={who === 'customer' ? 'is-on' : ''} onClick={() => setWho('customer')}>For customers</button>
+          <button role="tab" aria-selected={who === 'business'} className={who === 'business' ? 'is-on' : ''} onClick={() => setWho('business')}>For businesses</button>
         </div>
         <ol className="how__steps">
           {flows[who].map((s, i) => (
             <li key={s.t} className="how__step">
               <span className="how__num">0{i + 1}</span>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
+              <div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className="how__slots" id="deck-s2">
+        <span className="bubble" style={{ '--bubble': 'var(--prod-red)', left: '4%', top: '-2%' }}>@nest-grain</span>
+        <span className="bubble" style={{ '--bubble': 'var(--ink)', left: '60%', top: '26%', '--r': '5deg' }}>see it in AR</span>
       </div>
     </section>
   )

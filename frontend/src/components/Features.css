@@ -1,8 +1,39 @@
-.features { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.features__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.features__item { padding: 30px 28px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.features__item svg { color: var(--terracotta); margin-bottom: 18px; }
-.features__item h3 { font-size: 21px; }
-.features__item p { color: var(--muted); font-size: 15px; margin: 0; }
-@media (max-width: 900px) { .features__grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .features__grid { grid-template-columns: 1fr; } }
+.features { padding: 96px 0; }
+.features .section-head h2 { font-size: clamp(32px, 4.2vw, 56px); max-width: 12em; }
+.features .section-head p { color: var(--muted); font-size: 18px; }
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.features__item {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 26px 24px 24px;
+  box-shadow: var(--shadow);
+}
+.features__item svg {
+  width: 30px;
+  height: 30px;
+  padding: 11px;
+  border-radius: 16px;
+  box-sizing: content-box;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.features__item:nth-child(6n+1) svg { background: var(--prod-orange); }
+.features__item:nth-child(6n+2) svg { background: var(--prod-blue); }
+.features__item:nth-child(6n+3) svg { background: var(--prod-green); }
+.features__item:nth-child(6n+4) svg { background: var(--prod-red); }
+.features__item:nth-child(6n+5) svg { background: var(--prod-yellow); color: var(--ink); }
+.features__item:nth-child(6n+6) svg { background: var(--ink); }
+.features__item h3 { font-size: 20px; letter-spacing: -0.03em; margin: 0 0 8px; }
+.features__item p { color: var(--muted); font-size: 15.5px; margin: 0; }
+
+@media (max-width: 900px) {
+  .features__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .features__grid { grid-template-columns: 1fr; }
+}

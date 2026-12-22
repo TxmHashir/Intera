@@ -1,35 +1,39 @@
-.hero { padding: 56px 0 72px; }
-.hero__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
-.hero h1 { font-size: clamp(40px, 5.4vw, 70px); font-weight: 600; margin-bottom: 22px; }
-.hero h1 em { font-style: italic; font-weight: 400; color: var(--terracotta); }
-.hero__lead { font-size: 18px; color: var(--ink-soft); max-width: 520px; margin-bottom: 30px; }
-.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-.hero__stats { display: flex; gap: 36px; margin: 44px 0 0; padding-top: 26px; border-top: 1px solid var(--line); }
-.hero__stats dt { font-family: var(--serif); font-size: 30px; font-weight: 600; }
-.hero__stats dd { margin: 0; font-size: 13px; color: var(--muted); }
-
-.hero__visual {
+.hero {
+  min-height: max(100svh, 700px);
+  padding: 118px max(5vw, 16px) 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   position: relative;
-  aspect-ratio: 1 / 0.92;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--cream);
 }
-.hero__badge {
-  position: absolute; left: 20px; bottom: 20px;
-  display: grid; gap: 2px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 16px;
-  box-shadow: var(--shadow);
+.hero .eyebrow { color: var(--muted); }
+.hero h1 {
+  font-size: clamp(44px, 7.2vw, 104px);
+  max-width: 11.5em;
+  margin: 0;
 }
-.hero__badge-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.hero__badge-code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 22px; font-weight: 600; letter-spacing: 0.08em; }
-.hero__badge-timer { font-size: 12px; color: var(--terracotta); }
+.hero__slots {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  min-height: 300px;
+  margin-top: 26px;
+}
+.hero__lead {
+  max-width: 32em;
+  margin: 0 0 18px;
+  color: var(--ink);
+}
+.hero__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-@media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; }
+@media (max-width: 720px) {
+  .hero { padding-top: 96px; }
+  .hero__slots { min-height: 240px; }
 }
