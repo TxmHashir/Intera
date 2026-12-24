@@ -34,10 +34,27 @@ export function createApp() {
 
   app.use(morgan(env.isProd ? 'combined' : 'dev'));
 
-  // Allow the frontend origin and send cookies cross-site.
+  // CORS allowlist. The web frontend origin(s) come from CLIENT_URL
+  // (comma-separated for several). The native Capacitor apps make requests
+  // from https://localhost (Android) and capacitor://localhost (iOS), so those
+  // are always allowed. Requests with no Origin (curl, server-to-server, some
+  // native WebViews) are allowed through too.
+  const allowedOrigins = new Set([
+    ...String(env.clientUrl || '')
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean),
+    'http://localhost',
+    'https://localhost',
+    'capacitor://localhost',
+    'ionic://localhost',
+  ]);
   app.use(
     cors({
-      origin: env.clientUrl,
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true,
     }),
   );

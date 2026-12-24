@@ -1,0 +1,35 @@
+# Render Blueprint for the Intera backend.
+# In Render: New → Blueprint → connect this repo → it reads this file and
+# prompts for the secret env vars below (MONGODB_URI, JWT_SECRET, etc.).
+#
+# Free plan notes: the service sleeps after ~15 min idle (first request after
+# that is slow), and the filesystem is EPHEMERAL (uploaded files reset on
+# redeploy) — fine for a seeded demo. Add a paid disk later for persistent uploads.
+services:
+  - type: web
+    name: intera-backend
+    runtime: node
+    plan: free
+    region: oregon
+    branch: redesign
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE_DRIVER
+        value: local
+      # Secrets / per-env values — set these in the Render dashboard when prompted.
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: MODEL_URL_SECRET
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false

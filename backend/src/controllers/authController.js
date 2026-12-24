@@ -27,8 +27,12 @@ export const register = asyncHandler(async (req, res) => {
   const passwordHash = await User.hashPassword(password);
   const user = await User.create({ email, passwordHash });
 
-  setAuthCookie(res, signToken(user._id));
-  res.status(201).json({ user: user.toJSON(), shop: null });
+  const token = signToken(user._id);
+  setAuthCookie(res, token);
+  // `token` is also returned in the body so native (Capacitor) clients, where
+  // cross-site cookies are unreliable, can store it and send it as a Bearer
+  // header. Browsers keep using the httpOnly cookie and can ignore this.
+  res.status(201).json({ user: user.toJSON(), shop: null, token });
 });
 
 export const login = asyncHandler(async (req, res) => {
@@ -43,9 +47,11 @@ export const login = asyncHandler(async (req, res) => {
   const ok = user && (await user.verifyPassword(password));
   if (!ok) throw new HttpError(401, 'Invalid email or password');
 
-  setAuthCookie(res, signToken(user._id));
+  const token = signToken(user._id);
+  setAuthCookie(res, token);
   const shop = await Shop.findOne({ owner: user._id }).exec();
-  res.json({ user: user.toJSON(), shop: shop ? shop.toJSON() : null });
+  // See register(): `token` lets native clients authenticate via Bearer header.
+  res.json({ user: user.toJSON(), shop: shop ? shop.toJSON() : null, token });
 });
 
 export const logout = asyncHandler(async (_req, res) => {
