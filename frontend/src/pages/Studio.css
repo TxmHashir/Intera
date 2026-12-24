@@ -79,3 +79,14 @@
   .studio__stage { height: 70vh; order: -1; }
   .studio__inspector { width: auto; left: 20px; top: auto; bottom: 20px; }
 }
+
+.studio__stage-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--soft);
+}

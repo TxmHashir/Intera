@@ -9,6 +9,28 @@
  */
 const BASE = import.meta.env.VITE_API_URL || ''
 
+/**
+ * Bearer-token auth for native (Capacitor) builds.
+ *
+ * In a browser the httpOnly `intera_token` cookie is the real credential and
+ * this is unused. Inside a native WebView, cross-site cookies to a remote API
+ * are unreliable (WKWebView/ITP in particular), so the backend also returns the
+ * JWT in login/register response bodies. We stash it in localStorage (which
+ * persists in the WebView) and send it as `Authorization: Bearer <token>`,
+ * which the backend's auth middleware already accepts. Harmless on web.
+ */
+const TOKEN_KEY = 'intera_token'
+let authToken = null
+try { authToken = localStorage.getItem(TOKEN_KEY) } catch { /* no storage */ }
+
+function setToken(token) {
+  authToken = token || null
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token)
+    else localStorage.removeItem(TOKEN_KEY)
+  } catch { /* ignore */ }
+}
+
 export class ApiError extends Error {
   constructor(message, status, body) {
     super(message)
@@ -19,6 +41,7 @@ export class ApiError extends Error {
 
 async function request(method, path, { json, form } = {}) {
   const opts = { method, credentials: 'include', headers: {} }
+  if (authToken) opts.headers['Authorization'] = `Bearer ${authToken}`
   if (form) {
     opts.body = form // FormData — let the browser set the multipart boundary
   } else if (json !== undefined) {
@@ -42,6 +65,11 @@ async function request(method, path, { json, form } = {}) {
   if (!res.ok) {
     throw new ApiError(body?.error || `Request failed (${res.status})`, res.status, body)
   }
+
+  // Capture the JWT from login/register so later requests carry it as a Bearer
+  // header (native builds); drop it when the user logs out.
+  if (body && typeof body.token === 'string') setToken(body.token)
+  if (path === '/api/auth/logout') setToken(null)
   return body
 }
 

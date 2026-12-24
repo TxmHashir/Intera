@@ -15,8 +15,12 @@
   position: relative;
   background: radial-gradient(120% 120% at 50% 20%, #f4f1ea 0%, #e6e1d5 100%);
   min-height: 60vh;
+  /* The model-viewer owns gestures here — don't let the browser scroll/zoom the
+     page when a finger is on the stage. */
+  touch-action: none;
+  overscroll-behavior: contain;
 }
-model-viewer { display: block; }
+model-viewer { display: block; width: 100%; height: 100%; touch-action: none; }
 .view__ar-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); }
 .view__overlay {
   position: absolute;

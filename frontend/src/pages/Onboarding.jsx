@@ -7,10 +7,16 @@ import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { shopApi } from '../api/endpoints.js'
+import { shopFeatures } from '../utils/shopKind.js'
 import '../components/AuthForm.css'
 
-// Grouped so the chosen category also tells Intera which tools the shop runs:
-// the home group gets Room Studio + AR; the fashion group gets try-on.
+// Where an onboarded account belongs: education runs in its own section, every
+// other kind lands on the business dashboard.
+const homeFor = (shop) => (shopFeatures(shop).education ? '/education' : '/dashboard')
+
+// Grouped so the chosen category also tells Intera which tools the account runs:
+// the home group gets Room Studio + AR; the fashion group gets try-on; the
+// education group gets the separate AR learning section (Human Heart, …).
 // (see utils/shopKind.js — classification is by keyword, not list position.)
 const CATEGORY_GROUPS = [
   {
@@ -26,6 +32,12 @@ const CATEGORY_GROUPS = [
       'Apparel & fashion', 'Eyewear & glasses', 'Jewellery', 'Footwear',
     ],
   },
+  {
+    label: 'Education',
+    options: [
+      'Education', 'School', 'University / college', 'Tutor / academy',
+    ],
+  },
 ]
 const FIRST_CATEGORY = CATEGORY_GROUPS[0].options[0]
 
@@ -36,7 +48,7 @@ export default function Onboarding() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
-  if (shop) return <Navigate to="/dashboard" replace />
+  if (shop) return <Navigate to={homeFor(shop)} replace />
 
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }))
 
@@ -52,7 +64,7 @@ export default function Onboarding() {
         contact: values.contact.trim() || undefined,
       })
       setShop(shop)
-      navigate('/dashboard', { replace: true })
+      navigate(homeFor(shop), { replace: true })
     } catch (ex) {
       setError(ex.message || 'Could not create your shop.')
     } finally {

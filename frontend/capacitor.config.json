@@ -1,0 +1,11 @@
+{
+  "appId": "com.intera.app",
+  "appName": "Intera",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

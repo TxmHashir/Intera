@@ -1,0 +1,138 @@
+/*
+ * Skeleton AR styling. Extends the heart viewer's `har` design system (imported
+ * first) and adds the skeleton-only UI: two-line labels, joint/focus chip rows,
+ * and the "find the bone" quiz. The `.har--skeleton` modifier re-skins the shared
+ * accents from the heart's red to a cool bone-blue.
+ * Author: Tayab (layout) · Muhammad Hashir Javed
+ */
+
+/* ---- re-skin shared accents (red → cool blue) ---- */
+.har--skeleton .har__eyebrow,
+.har--skeleton .har__about-inner a,
+.har--skeleton .har-sheet__title { color: #7dd3fc; }
+.har--skeleton .har__start {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.32);
+}
+.har--skeleton .har__mode {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.92), rgba(37, 99, 235, 0.92));
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.26);
+}
+.har--skeleton .har__mode--ghost { background: rgba(255, 255, 255, 0.04); box-shadow: none; }
+.har--skeleton .har-tool--reset { color: #fca5a5; }
+.har--skeleton .har__xr-reticle-dot {
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+}
+
+/* ---- two-line labels ---- */
+.skl-label__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  gap: 1px;
+}
+.skl-label__name { font-weight: 700; }
+.skl-label__sci { font-size: 0.62rem; font-style: italic; opacity: 0.72; }
+
+/* ---- info sheet extras ---- */
+.skl-sheet__sci { margin: -0.2rem 0 0.5rem; font-style: italic; color: #93a2b5; font-size: 0.82rem; }
+.skl-sheet__type {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 0.72rem;
+}
+
+/* ---- toolbar: joint + focus chip rows ---- */
+.skl-toolbar .har-sliders { margin-top: 0.5rem; }
+.skl-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+.skl-row__label {
+  flex: 0 0 auto;
+  width: 3.1rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a95a6;
+}
+.skl-chips {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.skl-chips::-webkit-scrollbar { display: none; }
+.skl-chip {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(5, 12, 20, 0.6);
+  color: #cdd6e2;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+.skl-chip:active { transform: scale(0.97); }
+.skl-chip.is-on { border-color: #38bdf8; color: #e7fbff; background: rgba(56, 189, 248, 0.2); }
+.skl-chip--accent { border-color: rgba(56, 189, 248, 0.5); color: #bfe8ff; }
+.skl-chip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* the skeleton toolbar is taller than the heart's, so lift the info sheet clear */
+.har--skeleton .har-sheet { bottom: calc(env(safe-area-inset-bottom, 0) + 13.5rem); }
+
+/* ---- quiz ---- */
+.skl-quiz { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+.skl-quiz__card {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 24rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(8, 14, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 1.6rem 1.4rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.skl-quiz__eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #7dd3fc; }
+.skl-quiz__score { margin: 0; font-family: var(--serif, Georgia, serif); font-size: 2.6rem; }
+.skl-quiz__msg { margin: 0 0 0.5rem; color: #b6c0cf; }
+.skl-quiz__actions { display: flex; gap: 0.6rem; }
+
+.skl-quiz--bar { }
+.skl-quiz__bar {
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem calc(env(safe-area-inset-bottom, 0) + 0.85rem);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3));
+}
+.skl-quiz__prompt { display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; flex: 1; }
+.skl-quiz__prompt strong { font-size: 1.05rem; }
+.skl-quiz__count { font-size: 0.7rem; color: #8a95a6; letter-spacing: 0.03em; }
+.skl-quiz__hint { font-size: 0.76rem; color: #b6c0cf; }
+.skl-quiz__ok { font-size: 0.8rem; color: #4ade80; }
+.skl-quiz__no { font-size: 0.8rem; color: #f87171; }
+.skl-quiz__bar-actions { flex: 0 0 auto; display: flex; gap: 0.4rem; }

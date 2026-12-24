@@ -23,6 +23,12 @@ const Dashboard = lazy(() => import('./pages/Dashboard.jsx'))
 const Billing = lazy(() => import('./pages/Billing.jsx'))
 const TryOn = lazy(() => import('./pages/TryOn.jsx'))
 const Wearables = lazy(() => import('./pages/Wearables.jsx'))
+// The Education section is a self-contained module (src/features/education) and,
+// like the dashboards, is split out of the marketing bundle. The Heart AR page
+// pulls in three.js + MindAR, so it is only ever loaded when actually opened.
+const EducationDashboard = lazy(() => import('./features/education/EducationDashboard.jsx'))
+const HeartARPage = lazy(() => import('./features/education/heart-ar/HeartARPage.jsx'))
+const SkeletonARPage = lazy(() => import('./features/education/skeleton-ar/SkeletonARPage.jsx'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -34,8 +40,9 @@ function ScrollToTop() {
 
 export default function App() {
   const { pathname } = useLocation()
-  // The AR viewing page is full-screen and account-free: no site chrome.
-  const bare = pathname.startsWith('/v/')
+  // The AR viewing page is full-screen and account-free: no site chrome. The
+  // Education Heart AR scanner is likewise full-screen (camera + overlay UI).
+  const bare = pathname.startsWith('/v/') || pathname === '/education/heart' || pathname === '/education/skeleton'
 
   return (
     <>
@@ -56,6 +63,10 @@ export default function App() {
           <Route path="/dashboard/billing" element={<RequireShop><Billing /></RequireShop>} />
           <Route path="/dashboard/try-on" element={<RequireFeature feature="tryOn"><TryOn /></RequireFeature>} />
           <Route path="/dashboard/wearables" element={<RequireFeature feature="tryOn"><Wearables /></RequireFeature>} />
+          {/* Education section — gated to education accounts only. */}
+          <Route path="/education" element={<RequireFeature feature="education"><EducationDashboard /></RequireFeature>} />
+          <Route path="/education/heart" element={<RequireFeature feature="education"><HeartARPage /></RequireFeature>} />
+          <Route path="/education/skeleton" element={<RequireFeature feature="education"><SkeletonARPage /></RequireFeature>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>

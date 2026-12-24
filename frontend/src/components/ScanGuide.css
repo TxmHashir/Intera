@@ -1,0 +1,129 @@
+/* Guided scan overlay — camera stage, calibration reticle, directional prompts.
+   Author: Muhammad Hashir Javed */
+
+.scan-modal { max-width: 560px; width: 100%; }
+
+.scan-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: var(--r-card, 20px);
+  overflow: hidden;
+  background: #11110f;
+  display: grid;
+  place-items: center;
+}
+
+.scan-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Framing reticle — a rounded square the owner fills with the piece. */
+.scan-frame {
+  position: absolute;
+  inset: 12% 16%;
+  border: 2px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+.scan-frame.is-target {
+  border-style: solid;
+  border-color: var(--lime, #ebf76e);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.12) inset;
+}
+
+/* Directional prompt arrow that pulses toward where to move next. */
+.scan-arrow {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+  background: var(--lime, #ebf76e);
+  border-radius: 50%;
+  display: block;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.scan-arrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  border-right: 4px solid #1a1a1a;
+  border-bottom: 4px solid #1a1a1a;
+}
+.scan-arrow--right { top: 50%; right: 14px; transform: translateY(-50%); animation: scan-nudge-x 1s ease-in-out infinite; }
+.scan-arrow--right::before { transform: translate(-2px, 0) rotate(-45deg); }
+.scan-arrow--left { top: 50%; left: 14px; transform: translateY(-50%); animation: scan-nudge-x 1s ease-in-out infinite reverse; }
+.scan-arrow--left::before { transform: translate(2px, 0) rotate(135deg); }
+.scan-arrow--up { top: 14px; left: 50%; transform: translateX(-50%); animation: scan-nudge-y 1s ease-in-out infinite reverse; }
+.scan-arrow--up::before { transform: translate(0, 2px) rotate(-135deg); }
+.scan-arrow--down { bottom: 14px; left: 50%; transform: translateX(-50%); animation: scan-nudge-y 1s ease-in-out infinite; }
+.scan-arrow--down::before { transform: translate(0, -2px) rotate(45deg); }
+
+@keyframes scan-nudge-x { 0%, 100% { margin-right: 0; } 50% { margin-right: 10px; } }
+@keyframes scan-nudge-y { 0%, 100% { margin-top: 0; } 50% { margin-top: 10px; } }
+
+/* Capture progress ring, top-left of the stage. */
+.scan-progress {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.scan-progress svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.scan-progress__track { fill: none; stroke: rgba(255, 255, 255, 0.25); stroke-width: 3; }
+.scan-progress__bar {
+  fill: none;
+  stroke: var(--lime, #ebf76e);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease;
+}
+.scan-progress span { font-size: 0.85rem; font-weight: 600; }
+.scan-progress small { font-size: 0.6rem; opacity: 0.8; }
+
+.scan-warn {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(142, 27, 27, 0.92);
+  color: #fff;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.scan-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 14px 2px 4px;
+}
+.scan-guide strong { font-size: 1.05rem; }
+.scan-guide span { color: var(--muted, #666); font-size: 0.9rem; }
+
+.scan-actions { align-items: center; gap: 10px; flex-wrap: wrap; }
+.scan-shutter { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+.scan-shutter__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-arrow { animation: none !important; }
+}

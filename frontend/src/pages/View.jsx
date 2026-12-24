@@ -122,6 +122,17 @@ function ArViewer({ code, data }) {
   const [qr, setQr] = useState(null)
   const [copied, setCopied] = useState(false)
 
+  // This full-screen AR view owns all touch gestures (model-viewer rotates/zooms
+  // the model). Stop mobile browsers from pinch-/double-tap-zooming the page on
+  // top of that — scoped to this page, restored on leave so the rest of the app
+  // keeps normal zoom.
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="viewport"]')
+    const prev = meta?.getAttribute('content')
+    meta?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no')
+    return () => { if (meta && prev != null) meta.setAttribute('content', prev) }
+  }, [])
+
   // Load the model-viewer web component on demand.
   useEffect(() => {
     let alive = true
@@ -182,9 +193,10 @@ function ArViewer({ code, data }) {
           ios-src={iosModelUrl || undefined}
           alt={product.name}
           camera-controls=""
-          touch-action="pan-y"
+          touch-action="none"
+          interaction-prompt="none"
           ar=""
-          ar-modes="webxr scene-viewer quick-look"
+          ar-modes="scene-viewer quick-look"
           ar-scale="fixed"
           shadow-intensity="1"
           exposure="1"

@@ -1,0 +1,84 @@
+# Codemagic CI/CD — builds the Intera native apps (Capacitor wrapper of the
+# React web app in frontend/) in the cloud.
+#
+#   • android-workflow — runs on a Linux VM, produces an installable APK.
+#   • ios-workflow     — runs on a macOS VM, produces an .ipa (needs an Apple
+#                        Developer account + signing configured in Codemagic).
+#
+# Point Codemagic at this repo (the folder that contains frontend/ and this
+# file). Set VITE_API_URL to your deployed backend before building, otherwise
+# the apps build in offline/demo mode (see frontend/.env.production).
+
+definitions:
+  # Reused build steps: install deps, bake the backend URL, build the web app,
+  # and copy it into the native projects.
+  env_versions: &env_versions
+    node: 22.12.0
+  web_build: &web_build
+    name: Build web app and sync Capacitor
+    script: |
+      set -e
+      cd frontend
+      # VITE_API_URL comes from the Codemagic environment (group "intera").
+      echo "VITE_API_URL=${VITE_API_URL}" > .env.production
+      npm ci
+      npm run build
+      npx cap sync
+
+workflows:
+  # ----------------------------------------------------------------- ANDROID
+  android-workflow:
+    name: Intera Android (APK)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      <<: *env_versions
+      java: 21
+      groups:
+        - intera          # define VITE_API_URL here in the Codemagic UI
+    scripts:
+      - *web_build
+      - name: Build debug APK
+        script: |
+          set -e
+          cd frontend/android
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - frontend/android/app/build/outputs/**/*.apk
+    # To also publish a signed release AAB: add an `android_signing` keystore in
+    # the Codemagic UI and run `./gradlew bundleRelease` instead.
+
+  # --------------------------------------------------------------------- iOS
+  ios-workflow:
+    name: Intera iOS (IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: Intera API Key   # create this integration in Codemagic
+    environment:
+      <<: *env_versions
+      groups:
+        - intera
+      ios_signing:
+        distribution_type: development     # or app_store / ad_hoc
+        bundle_identifier: com.intera.app
+      xcode: latest
+    scripts:
+      - *web_build
+      - name: Set up signing
+        script: |
+          xcode-project use-profiles
+      # Capacitor 9 iOS uses Swift Package Manager (no CocoaPods / no .xcworkspace).
+      # xcodebuild resolves the SPM packages automatically.
+      - name: Build IPA
+        script: |
+          set -e
+          cd frontend/ios/App
+          xcode-project build-ipa \
+            --project App.xcodeproj \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - frontend/ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log

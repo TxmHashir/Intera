@@ -22,6 +22,11 @@
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
 }
 .modal--share { width: min(420px, 100%); text-align: center; }
+/* Share modal: centre the title and pin the close button so a long product
+   name can't crowd it. */
+.modal--share .modal__head { position: relative; justify-content: center; margin-bottom: 8px; }
+.modal--share .modal__head h2 { font-size: 22px; padding: 0 40px; }
+.modal--share .modal__close { position: absolute; top: -4px; right: -4px; }
 .modal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .modal__head h2 { font-size: 24px; margin: 0; }
 .modal__close {

@@ -1,0 +1,78 @@
+/*
+ * Education section styling. Light, and in step with Intera's design tokens
+ * (same card/pill radii, ink/muted text, line borders) so the Education
+ * dashboard feels native next to the business dashboard.
+ * Author: Tayab
+ */
+.edu {
+  padding: clamp(1.5rem, 4vw, 3rem) 0 5rem;
+}
+
+.edu__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.edu__head h1 {
+  font-family: var(--serif, Georgia, serif);
+  margin: 0.25rem 0;
+  color: var(--ink, #1f2a24);
+}
+.edu__head p { color: var(--muted, #6f6c63); margin: 0; }
+.edu__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.edu__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.edu__section-head h2 { font-family: var(--serif, Georgia, serif); color: var(--ink); margin: 0; }
+.edu__section-head span { color: var(--muted); font-size: 0.85rem; }
+
+.edu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.edu__tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line, #ddd4c4);
+  border-radius: var(--r-card, 18px);
+  background: var(--surface, #fff);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.edu__tool:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.08));
+  border-color: var(--terracotta, #c06a4a);
+}
+.edu__emoji { font-size: 2.4rem; line-height: 1; }
+.edu__tag {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta, #c06a4a);
+  font-weight: 600;
+}
+.edu__tool h3 { margin: 0.25rem 0 0; font-family: var(--serif, Georgia, serif); color: var(--ink); }
+.edu__tool p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.edu__cta { margin-top: auto; padding-top: 0.75rem; color: var(--terracotta, #c06a4a); font-weight: 600; font-size: 0.9rem; }
+
+.edu__tool--soon {
+  opacity: 0.6;
+  cursor: default;
+  background: var(--paper, #fbf8f2);
+}
+.edu__tool--soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.edu__tool--soon .edu__tag { color: var(--muted); }

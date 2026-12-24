@@ -8,8 +8,6 @@ import RoomScene, { ROOM } from '../components/RoomScene.jsx'
 import { products, formatPKR } from '../data/catalog.js'
 import './Studio.css'
 
-const WALLS = ['#efe7da', '#dfe5dc', '#e9d8cc', '#d8dde6']
-const FLOORS = ['#c9a77f', '#a27b57', '#d9cdb8', '#7b6a5a']
 const SWATCHES = ['#6d7f6a', '#c8643c', '#3e4a6b', '#b9b1a3', '#2f3b35', '#d9b26f']
 
 let uidCounter = 1
@@ -17,12 +15,13 @@ const makeItem = (p, x = 0, z = 0) => ({ uid: `i${uidCounter++}`, productId: p.i
 
 const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v))
 
+// The realistic room is already styled, so we start with a small, tidy set that
+// sits inside the usable floor area (see ROOM in RoomScene).
+// The realistic room is already styled; start with a small seating group placed
+// in the open front area so it reads as "your product, in this room".
 const starterRoom = () => [
-  makeItem(products.find((p) => p.id === 'p8'), 0, 0.4),
-  makeItem(products.find((p) => p.id === 'p1'), 0, -1.6),
-  makeItem(products.find((p) => p.id === 'p3'), 0, 0.3),
-  makeItem(products.find((p) => p.id === 'p4'), -2.3, -1.9),
-  makeItem(products.find((p) => p.id === 'p7'), 2.3, -1.9),
+  makeItem(products.find((p) => p.id === 'p1'), 0.1, -1.0), // sofa, near the window wall
+  makeItem(products.find((p) => p.id === 'p3'), 0.1, 0.1), // coffee table in front of it
 ]
 
 export default function Studio() {
@@ -33,8 +32,6 @@ export default function Studio() {
     return extra ? [...start, makeItem(extra, 1.6, 1.2)] : start
   })
   const [selectedId, setSelectedId] = useState(() => (params.get('item') ? items?.at?.(-1)?.uid : null) ?? null)
-  const [wall, setWall] = useState(WALLS[0])
-  const [floor, setFloor] = useState(FLOORS[0])
 
   const selected = items.find((i) => i.uid === selectedId)
   const total = useMemo(() => items.reduce((s, i) => s + i.price, 0), [items])
@@ -78,22 +75,10 @@ export default function Studio() {
           </div>
         </div>
 
-        <div className="studio__section">
-          <h3>Walls & floor</h3>
-          <div className="studio__swatches">
-            {WALLS.map((c) => (
-              <button key={c} aria-label={`Wall ${c}`} className={`swatch ${wall === c ? 'is-on' : ''}`} style={{ background: c }} onClick={() => setWall(c)} />
-            ))}
-            <span className="studio__divider" />
-            {FLOORS.map((c) => (
-              <button key={c} aria-label={`Floor ${c}`} className={`swatch ${floor === c ? 'is-on' : ''}`} style={{ background: c }} onClick={() => setFloor(c)} />
-            ))}
-          </div>
-        </div>
       </aside>
 
       <section className="studio__stage">
-        <RoomScene items={items} selectedId={selectedId} onSelect={setSelectedId} onMove={move} wallColor={wall} floorColor={floor} />
+        <RoomScene items={items} selectedId={selectedId} onSelect={setSelectedId} onMove={move} />
 
         <div className="studio__summary">
           <div>
