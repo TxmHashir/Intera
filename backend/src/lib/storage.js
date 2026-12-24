@@ -23,6 +23,11 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { env } from '../config/env.js';
+import { gridfsSave, gridfsRead, gridfsDelete, gridfsDeletePrefix } from './gridfsStore.js';
+
+/** When STORAGE_DRIVER=gridfs, objects live in MongoDB (shared + persistent)
+ *  instead of local disk. URL signing below is identical for both drivers. */
+const useGridfs = () => env.storageDriver === 'gridfs';
 
 export const MODELS_BUCKET = 'models';
 export const PHOTOS_BUCKET = 'source-photos';
@@ -62,6 +67,8 @@ function resolvePath(bucket, objectPath) {
 
 /** Stores an object, creating parent folders and replacing any previous version. */
 export async function saveObject(bucket, objectPath, buffer) {
+  assertBucket(bucket);
+  if (useGridfs()) return gridfsSave(bucket, objectPath, buffer);
   const abs = resolvePath(bucket, objectPath);
   await fs.mkdir(path.dirname(abs), { recursive: true });
   await fs.writeFile(abs, buffer);
@@ -69,6 +76,8 @@ export async function saveObject(bucket, objectPath, buffer) {
 
 /** Reads an object back, or null if it does not exist. */
 export async function readObject(bucket, objectPath) {
+  assertBucket(bucket);
+  if (useGridfs()) return gridfsRead(bucket, objectPath);
   try {
     return await fs.readFile(resolvePath(bucket, objectPath));
   } catch {
@@ -77,6 +86,8 @@ export async function readObject(bucket, objectPath) {
 }
 
 export async function deleteObject(bucket, objectPath) {
+  assertBucket(bucket);
+  if (useGridfs()) return gridfsDelete(bucket, objectPath);
   try {
     await fs.unlink(resolvePath(bucket, objectPath));
   } catch {
@@ -86,6 +97,8 @@ export async function deleteObject(bucket, objectPath) {
 
 /** Removes a whole prefix (e.g. everything under one product), best-effort. */
 export async function deletePrefix(bucket, prefix) {
+  assertBucket(bucket);
+  if (useGridfs()) return gridfsDeletePrefix(bucket, prefix);
   try {
     await fs.rm(resolvePath(bucket, prefix), { recursive: true, force: true });
   } catch {

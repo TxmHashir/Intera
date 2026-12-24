@@ -21,7 +21,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: STORAGE_DRIVER
-        value: local
+        value: gridfs
       # Secrets / per-env values — set these in the Render dashboard when prompted.
       - key: MONGODB_URI
         sync: false

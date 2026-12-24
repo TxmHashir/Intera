@@ -4,14 +4,14 @@
  * Layout by Tayab (FA24-BSE-007); data wiring by Muhammad Hashir Javed.
  */
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import StatCard from '../components/StatCard.jsx'
 import AddProductModal from '../components/AddProductModal.jsx'
 import ShareDialog from '../components/ShareDialog.jsx'
 import ScanModal from '../components/ScanModal.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { shopFeatures } from '../utils/shopKind.js'
-import { dashboardApi, productApi } from '../api/endpoints.js'
+import { dashboardApi, productApi, sessionApi } from '../api/endpoints.js'
 import './Dashboard.css'
 
 const greeting = () => {
@@ -33,6 +33,7 @@ const STATUS_LABEL = { ready: 'Ready', processing: 'Processing', failed: 'Failed
 
 export default function Dashboard() {
   const { shop, logout } = useAuth()
+  const navigate = useNavigate()
   const [data, setData] = useState(null)
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
@@ -40,6 +41,7 @@ export default function Dashboard() {
   const [adding, setAdding] = useState(false)
   const [sharing, setSharing] = useState(null) // product being shared
   const [scanning, setScanning] = useState(null) // product being scanned
+  const [opening, setOpening] = useState(null) // product id whose AR view is being opened
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -64,6 +66,18 @@ export default function Dashboard() {
       setProducts((ps) => ps.filter((p) => p.id !== id))
     } catch (ex) {
       alert(ex.message || 'Could not delete the product.')
+    }
+  }
+
+  // Owner opens their own product in AR: mint a view session, then go to the viewer.
+  const viewInAR = async (product) => {
+    setOpening(product.id)
+    try {
+      const session = await sessionApi.issue(product.id)
+      navigate(`/v/${session.code}`)
+    } catch (ex) {
+      alert(ex.message || 'Could not open this product in AR.')
+      setOpening(null)
     }
   }
 
@@ -154,9 +168,14 @@ export default function Dashboard() {
                       </td>
                       <td className="ptable__row-actions">
                         {p.status === 'ready' ? (
-                          <button className="btn btn--accent btn--sm" title="Create a shareable AR link" onClick={() => setSharing(p)}>
-                            Share in AR
-                          </button>
+                          <>
+                            <button className="btn btn--primary btn--sm" title="Open this product in AR yourself" disabled={opening === p.id} onClick={() => viewInAR(p)}>
+                              {opening === p.id ? 'Opening…' : 'View in AR'}
+                            </button>
+                            <button className="btn btn--accent btn--sm" title="Create a shareable AR link" onClick={() => setSharing(p)}>
+                              Share in AR
+                            </button>
+                          </>
                         ) : (
                           <button className="btn btn--accent btn--sm" title="Upload photos to build a 3D model" onClick={() => setScanning(p)}>
                             {p.status === 'failed' ? 'Retry scan' : 'Photo scan'}
